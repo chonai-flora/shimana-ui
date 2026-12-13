@@ -1,0 +1,57 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 20rem;
+  min-height: 100vh;
+  background: var(--shimana-color-background);
+  color: var(--shimana-color-foreground);
+  font-family: var(--shimana-font-sans);
+  font-size: var(--shimana-fontSize-md);
+  line-height: var(--shimana-lineHeight-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 {
+  font-feature-settings: "palt";
+}
+button, input, select, textarea {
+  font: inherit;
+}
+button, a, input, select, textarea, summary {
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  color: inherit;
+}
+img, svg {
+  display: block;
+}
+button svg, a svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+::selection {
+  background: var(--shimana-color-secondary);
+  color: var(--shimana-color-foreground);
+}
+:focus-visible {
+  outline: 2px solid var(--shimana-color-focus);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:root *, :root:root *::before, :root:root *::after {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+}

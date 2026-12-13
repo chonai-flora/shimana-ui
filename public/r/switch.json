@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "title": "Switch",
+  "dependencies": [
+    "@radix-ui/react-switch@1.4.4"
+  ],
+  "registryDependencies": [
+    "@shimana/theme"
+  ],
+  "files": [
+    {
+      "path": "src/ui/switch/Switch.tsx",
+      "content": "import * as SwitchPrimitive from \"@radix-ui/react-switch\";\nimport { useId } from \"react\";\nimport * as styles from \"./Switch.css\";\n\ntype SwitchProps = SwitchPrimitive.SwitchProps & {\n  label: string;\n  description?: string;\n};\n\nexport const Switch = ({ label, description, id: providedId, ...props }: SwitchProps) => {\n  const generatedId = useId();\n  const id = providedId ?? generatedId;\n  const descriptionId = description ? `${id}-description` : undefined;\n\n  return (\n    <div className={styles.row}>\n      <div className={styles.copy}>\n        <label className={styles.label} htmlFor={id}>{label}</label>\n        {description && <p className={styles.description} id={descriptionId}>{description}</p>}\n      </div>\n      <SwitchPrimitive.Root className={styles.root} id={id} aria-describedby={descriptionId} {...props}>\n        <SwitchPrimitive.Thumb className={styles.thumb} />\n      </SwitchPrimitive.Root>\n    </div>\n  );\n};\n",
+      "type": "registry:ui",
+      "target": "~/src/shimana-ui/ui/switch/Switch.tsx"
+    },
+    {
+      "path": "src/ui/switch/Switch.css.ts",
+      "content": "import { style } from \"@vanilla-extract/css\";\nimport { vars } from \"../../theme/contract.css\";\n\nexport const root = style({\n  position: \"relative\",\n  width: \"2.75rem\",\n  height: \"1.5rem\",\n  flexShrink: 0,\n  border: `${vars.border.width} solid ${vars.color.borderStrong}`,\n  borderRadius: vars.radius.round,\n  background: vars.color.surfaceSubtle,\n  cursor: \"pointer\",\n  transition: `background-color ${vars.motion.fast} ${vars.motion.easeOut}, border-color ${vars.motion.fast} ${vars.motion.easeOut}`,\n  selectors: {\n    \"&[data-state='checked']\": { background: vars.color.primary, borderColor: vars.color.primary },\n    \"&[data-disabled]\": { cursor: \"not-allowed\", opacity: 0.5 },\n  },\n});\n\nexport const thumb = style({\n  display: \"block\",\n  width: \"1.125rem\",\n  height: \"1.125rem\",\n  borderRadius: vars.radius.round,\n  background: vars.color.surfaceRaised,\n  border: `${vars.border.width} solid ${vars.color.border}`,\n  transform: \"translateX(0.125rem)\",\n  transition: `transform ${vars.motion.fast} ${vars.motion.easeOut}`,\n  selectors: {\n    \"&[data-state='checked']\": { transform: \"translateX(1.25rem)\" },\n  },\n});\n\nexport const row = style({\n  display: \"flex\",\n  alignItems: \"center\",\n  justifyContent: \"space-between\",\n  gap: vars.space[6],\n  minHeight: vars.size.touch,\n});\n\nexport const copy = style({ display: \"grid\", gap: vars.space[1] });\nexport const label = style({ fontSize: vars.fontSize.sm, fontWeight: vars.fontWeight.semibold });\nexport const description = style({ margin: 0, color: vars.color.foregroundMuted, fontSize: vars.fontSize.sm });\n",
+      "type": "registry:ui",
+      "target": "~/src/shimana-ui/ui/switch/Switch.css.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

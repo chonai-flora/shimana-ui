@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "dependencies": [
+    "@radix-ui/react-slot@1.5.3",
+    "@vanilla-extract/recipes@0.5.7"
+  ],
+  "registryDependencies": [
+    "@shimana/theme"
+  ],
+  "files": [
+    {
+      "path": "src/ui/button/Button.tsx",
+      "content": "import { Slot } from \"@radix-ui/react-slot\";\nimport type { ButtonHTMLAttributes, ReactNode } from \"react\";\nimport type { RecipeVariants } from \"@vanilla-extract/recipes\";\nimport { button } from \"./button.css\";\n\ntype ButtonVariants = RecipeVariants<typeof button>;\n\ntype ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &\n  ButtonVariants & {\n    asChild?: boolean;\n    children: ReactNode;\n  };\n\nexport function Button({\n  asChild = false,\n  variant,\n  size,\n  fullWidth,\n  className,\n  type = \"button\",\n  ...props\n}: ButtonProps) {\n  const Component = asChild ? Slot : \"button\";\n  const classes = [button({ variant, size, fullWidth }), className].filter(Boolean).join(\" \");\n\n  return <Component className={classes} type={asChild ? undefined : type} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "~/src/shimana-ui/ui/button/Button.tsx"
+    },
+    {
+      "path": "src/ui/button/button.css.ts",
+      "content": "import { recipe } from \"@vanilla-extract/recipes\";\nimport { vars } from \"../../theme/contract.css\";\n\nexport const button = recipe({\n  base: {\n    display: \"inline-flex\",\n    alignItems: \"center\",\n    justifyContent: \"center\",\n    gap: vars.space[2],\n    border: `${vars.border.width} solid transparent`,\n    borderRadius: vars.radius.md,\n    cursor: \"pointer\",\n    fontWeight: vars.fontWeight.semibold,\n    lineHeight: 1,\n    textDecoration: \"none\",\n    whiteSpace: \"nowrap\",\n    transition: `background-color ${vars.motion.fast} ${vars.motion.easeOut}, border-color ${vars.motion.fast} ${vars.motion.easeOut}, color ${vars.motion.fast} ${vars.motion.easeOut}, transform ${vars.motion.fast} ${vars.motion.easeOut}`,\n    selectors: {\n      \"&:active:not(:disabled)\": { transform: \"translateY(1px)\" },\n      \"&:disabled\": { cursor: \"not-allowed\", opacity: 0.5 },\n      \"&[aria-pressed='true']\": { background: vars.color.secondary, color: vars.color.secondaryForeground },\n    },\n  },\n  variants: {\n    variant: {\n      primary: {\n        background: vars.color.primary,\n        color: vars.color.primaryForeground,\n        selectors: { \"&:hover:not(:disabled)\": { background: vars.color.primaryHover } },\n      },\n      secondary: {\n        background: vars.color.secondary,\n        color: vars.color.secondaryForeground,\n        selectors: { \"&:hover:not(:disabled)\": { background: vars.color.secondaryHover } },\n      },\n      outline: {\n        background: \"transparent\",\n        borderColor: vars.color.borderStrong,\n        color: vars.color.foreground,\n        selectors: { \"&:hover:not(:disabled)\": { background: vars.color.surfaceSubtle } },\n      },\n      ghost: {\n        background: \"transparent\",\n        color: vars.color.foreground,\n        selectors: { \"&:hover:not(:disabled)\": { background: vars.color.surfaceSubtle } },\n      },\n      destructive: {\n        background: vars.color.destructive,\n        color: vars.color.destructiveForeground,\n        selectors: { \"&:hover:not(:disabled)\": { background: vars.color.destructiveHover } },\n      },\n    },\n    size: {\n      sm: { minHeight: vars.size.controlSm, padding: `0 ${vars.space[3]}`, fontSize: vars.fontSize.sm },\n      md: { minHeight: vars.size.controlMd, padding: `0 ${vars.space[4]}`, fontSize: vars.fontSize.sm },\n      lg: { minHeight: vars.size.controlLg, padding: `0 ${vars.space[5]}`, fontSize: vars.fontSize.md },\n      icon: { width: vars.size.touch, height: vars.size.touch, padding: 0 },\n    },\n    fullWidth: {\n      true: { width: \"100%\" },\n    },\n  },\n  defaultVariants: {\n    variant: \"primary\",\n    size: \"md\",\n  },\n});\n",
+      "type": "registry:ui",
+      "target": "~/src/shimana-ui/ui/button/button.css.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

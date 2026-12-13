@@ -1,0 +1,206 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "shimana-ui",
+  "homepage": "https://github.com/OWNER/shimana-ui",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:lib",
+      "title": "テーマ契約とテーマ",
+      "description": "CSS変数の契約、色の正本、light/dark/festivalの適用、グローバルCSS。vanilla-extractのVite pluginが必要。",
+      "dependencies": [
+        "@vanilla-extract/css@1.21.3",
+        "@fontsource-variable/noto-sans-jp@5.3.2"
+      ],
+      "devDependencies": [
+        "@vanilla-extract/vite-plugin@5.2.6"
+      ],
+      "files": [
+        {
+          "path": "src/theme/contract.css.ts",
+          "type": "registry:lib",
+          "target": "~/src/shimana-ui/theme/contract.css.ts"
+        },
+        {
+          "path": "src/theme/palettes.ts",
+          "type": "registry:lib",
+          "target": "~/src/shimana-ui/theme/palettes.ts"
+        },
+        {
+          "path": "src/theme/themes.css.ts",
+          "type": "registry:lib",
+          "target": "~/src/shimana-ui/theme/themes.css.ts"
+        },
+        {
+          "path": "src/theme/global.css.ts",
+          "type": "registry:lib",
+          "target": "~/src/shimana-ui/theme/global.css.ts"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "dependencies": [
+        "@radix-ui/react-slot@1.5.3",
+        "@vanilla-extract/recipes@0.5.7"
+      ],
+      "registryDependencies": [
+        "@shimana/theme"
+      ],
+      "files": [
+        {
+          "path": "src/ui/button/Button.tsx",
+          "type": "registry:ui",
+          "target": "~/src/shimana-ui/ui/button/Button.tsx"
+        },
+        {
+          "path": "src/ui/button/button.css.ts",
+          "type": "registry:ui",
+          "target": "~/src/shimana-ui/ui/button/button.css.ts"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "TextField、TextareaField、SelectField",
+      "registryDependencies": [
+        "@shimana/theme"
+      ],
+      "files": [
+        {
+          "path": "src/ui/field/Field.tsx",
+          "type": "registry:ui",
+          "target": "~/src/shimana-ui/ui/field/Field.tsx"
+        },
+        {
+          "path": "src/ui/field/field.css.ts",
+          "type": "registry:ui",
+          "target": "~/src/shimana-ui/ui/field/field.css.ts"
+        },
+        {
+          "path": "docs/components/field.md",
+          "type": "registry:file",
+          "target": "~/docs/shimana-ui/docs/components/field.md"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "dependencies": [
+        "@radix-ui/react-switch@1.4.4"
+      ],
+      "registryDependencies": [
+        "@shimana/theme"
+      ],
+      "files": [
+        {
+          "path": "src/ui/switch/Switch.tsx",
+          "type": "registry:ui",
+          "target": "~/src/shimana-ui/ui/switch/Switch.tsx"
+        },
+        {
+          "path": "src/ui/switch/Switch.css.ts",
+          "type": "registry:ui",
+          "target": "~/src/shimana-ui/ui/switch/Switch.css.ts"
+        }
+      ]
+    },
+    {
+      "name": "guidelines",
+      "type": "registry:file",
+      "title": "設計資料",
+      "description": "DESIGN.mdと原則、トークン、文言、AI slop対策の資料。docs/shimana-ui/へ置く。",
+      "files": [
+        {
+          "path": "docs/distribution/consumer-readme.md",
+          "type": "registry:file",
+          "target": "~/docs/shimana-ui/README.md"
+        },
+        {
+          "path": "DESIGN.md",
+          "type": "registry:file",
+          "target": "~/docs/shimana-ui/DESIGN.md"
+        },
+        {
+          "path": "docs/principles/design-principles.md",
+          "type": "registry:file",
+          "target": "~/docs/shimana-ui/docs/principles/design-principles.md"
+        },
+        {
+          "path": "docs/foundations/design-tokens.md",
+          "type": "registry:file",
+          "target": "~/docs/shimana-ui/docs/foundations/design-tokens.md"
+        },
+        {
+          "path": "docs/foundations/visual-identity.md",
+          "type": "registry:file",
+          "target": "~/docs/shimana-ui/docs/foundations/visual-identity.md"
+        },
+        {
+          "path": "docs/writing/guidelines.md",
+          "type": "registry:file",
+          "target": "~/docs/shimana-ui/docs/writing/guidelines.md"
+        },
+        {
+          "path": "docs/anti-patterns/ai-slop.md",
+          "type": "registry:file",
+          "target": "~/docs/shimana-ui/docs/anti-patterns/ai-slop.md"
+        }
+      ]
+    },
+    {
+      "name": "agent-skills",
+      "type": "registry:file",
+      "title": "Agent Skills",
+      "description": "設計と実装、レビューのSkill。Codex用の.agents/skillsとClaude Code用の.claude/skillsへ同じ内容を置く。",
+      "registryDependencies": [
+        "@shimana/guidelines"
+      ],
+      "files": [
+        {
+          "path": "skills/shimana-design/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/shimana-design/SKILL.md"
+        },
+        {
+          "path": "skills/shimana-design/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/shimana-design/SKILL.md"
+        },
+        {
+          "path": "skills/shimana-design-review/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/shimana-design-review/SKILL.md"
+        },
+        {
+          "path": "skills/shimana-design-review/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/shimana-design-review/SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "css",
+      "type": "registry:file",
+      "title": "生成済みCSS",
+      "description": "React以外の利用先向け。tokens.cssはCSS変数とdata-themeのテーマ、base.cssは基本スタイル。",
+      "files": [
+        {
+          "path": "public/css/tokens.css",
+          "type": "registry:file",
+          "target": "~/src/shimana-ui/css/tokens.css"
+        },
+        {
+          "path": "public/css/base.css",
+          "type": "registry:file",
+          "target": "~/src/shimana-ui/css/base.css"
+        }
+      ]
+    }
+  ]
+}

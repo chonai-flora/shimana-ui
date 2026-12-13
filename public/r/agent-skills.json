@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-skills",
+  "title": "Agent Skills",
+  "description": "設計と実装、レビューのSkill。Codex用の.agents/skillsとClaude Code用の.claude/skillsへ同じ内容を置く。",
+  "registryDependencies": [
+    "@shimana/guidelines"
+  ],
+  "files": [
+    {
+      "path": "skills/shimana-design/SKILL.md",
+      "content": "---\nname: shimana-design\ndescription: shimana-uiのデザインシステムでUIを設計・実装する時に使う。画面、フォーム、コンポーネントの追加や変更、スタイルの記述を含む。\n---\n\n# shimana-design\n\n## 資料の場所\n\n- 導入先のプロダクト: 基盤の資料は`docs/shimana-ui/`、テーマと部品は`src/shimana-ui/`、プロダクト固有の判断はルートの`DESIGN.md`\n- デザインシステム本体: 資料はリポジトリ直下、テーマと部品は`src/theme/`と`src/ui/`\n\n以下の`資料/`は上のどちらかに読み替える。\n\n## 手順\n\n1. `資料/DESIGN.md`を読む。導入先ではルートの`DESIGN.md`も読み、プロダクト固有の判断を優先する。\n2. 目的、必要な情報、主要操作、状態(空、読み込み中、エラー)を整理する。\n3. 既存の部品とネイティブHTMLで構成する。部品の仕様は`資料/docs/components/`。\n4. 色、文字、余白、角丸、影、動きはテーマ契約(`contract.css.ts`の`vars`)を参照し、値を直接書かない。React以外ではCSS変数`--shimana-*`を使う。\n5. 文言は`資料/docs/writing/guidelines.md`、避ける表現は`資料/docs/anti-patterns/ai-slop.md`で確認する。\n6. ビルド、キーボード操作、320px幅を含むモバイル表示を確認する。\n\n基盤の部品やトークンを変えたくなったら、先に`shimana-ui.lock.json`の`localChanges`へ理由を記録する。詳細な値や規則はこのSkillへ複製しない。\n",
+      "type": "registry:file",
+      "target": "~/.agents/skills/shimana-design/SKILL.md"
+    },
+    {
+      "path": "skills/shimana-design/SKILL.md",
+      "content": "---\nname: shimana-design\ndescription: shimana-uiのデザインシステムでUIを設計・実装する時に使う。画面、フォーム、コンポーネントの追加や変更、スタイルの記述を含む。\n---\n\n# shimana-design\n\n## 資料の場所\n\n- 導入先のプロダクト: 基盤の資料は`docs/shimana-ui/`、テーマと部品は`src/shimana-ui/`、プロダクト固有の判断はルートの`DESIGN.md`\n- デザインシステム本体: 資料はリポジトリ直下、テーマと部品は`src/theme/`と`src/ui/`\n\n以下の`資料/`は上のどちらかに読み替える。\n\n## 手順\n\n1. `資料/DESIGN.md`を読む。導入先ではルートの`DESIGN.md`も読み、プロダクト固有の判断を優先する。\n2. 目的、必要な情報、主要操作、状態(空、読み込み中、エラー)を整理する。\n3. 既存の部品とネイティブHTMLで構成する。部品の仕様は`資料/docs/components/`。\n4. 色、文字、余白、角丸、影、動きはテーマ契約(`contract.css.ts`の`vars`)を参照し、値を直接書かない。React以外ではCSS変数`--shimana-*`を使う。\n5. 文言は`資料/docs/writing/guidelines.md`、避ける表現は`資料/docs/anti-patterns/ai-slop.md`で確認する。\n6. ビルド、キーボード操作、320px幅を含むモバイル表示を確認する。\n\n基盤の部品やトークンを変えたくなったら、先に`shimana-ui.lock.json`の`localChanges`へ理由を記録する。詳細な値や規則はこのSkillへ複製しない。\n",
+      "type": "registry:file",
+      "target": "~/.claude/skills/shimana-design/SKILL.md"
+    },
+    {
+      "path": "skills/shimana-design-review/SKILL.md",
+      "content": "---\nname: shimana-design-review\ndescription: shimana-uiのデザインシステムで実装したUIを、実際に表示して評価・修正する時に使う。\n---\n\n# shimana-design-review\n\n資料の場所は`shimana-design` Skillと同じ。以下の`資料/`は導入先なら`docs/shimana-ui/`、デザインシステム本体ならリポジトリ直下に読み替える。\n\n1. `資料/docs/principles/design-principles.md`を読む。\n2. プロジェクトの検証(ビルド、Lint、E2E)を先に通す。自動検査の通過は品質の証明ではない。\n3. デスクトップとモバイル(320px幅を含む)、ライトとダークで実画面を開く。\n4. 目的、情報階層、操作、文言、AI slop、テーマ整合を確認する。`資料/docs/anti-patterns/ai-slop.md`の「実例から学んだこと」を特に確認する。\n5. 自動で直せる問題は直し、ブランド判断は比較案として残す。\n6. 結果を記録する。本体では`docs/reviews/design-review.md`、導入先では`docs/design-review.md`へ書く。\n7. 基盤側で直すべき問題(部品の不具合、資料の不足、複数プロダクトで繰り返す逸脱)は、`design-system-setup` Skillの「還元」で正本へ報告する。\n",
+      "type": "registry:file",
+      "target": "~/.agents/skills/shimana-design-review/SKILL.md"
+    },
+    {
+      "path": "skills/shimana-design-review/SKILL.md",
+      "content": "---\nname: shimana-design-review\ndescription: shimana-uiのデザインシステムで実装したUIを、実際に表示して評価・修正する時に使う。\n---\n\n# shimana-design-review\n\n資料の場所は`shimana-design` Skillと同じ。以下の`資料/`は導入先なら`docs/shimana-ui/`、デザインシステム本体ならリポジトリ直下に読み替える。\n\n1. `資料/docs/principles/design-principles.md`を読む。\n2. プロジェクトの検証(ビルド、Lint、E2E)を先に通す。自動検査の通過は品質の証明ではない。\n3. デスクトップとモバイル(320px幅を含む)、ライトとダークで実画面を開く。\n4. 目的、情報階層、操作、文言、AI slop、テーマ整合を確認する。`資料/docs/anti-patterns/ai-slop.md`の「実例から学んだこと」を特に確認する。\n5. 自動で直せる問題は直し、ブランド判断は比較案として残す。\n6. 結果を記録する。本体では`docs/reviews/design-review.md`、導入先では`docs/design-review.md`へ書く。\n7. 基盤側で直すべき問題(部品の不具合、資料の不足、複数プロダクトで繰り返す逸脱)は、`design-system-setup` Skillの「還元」で正本へ報告する。\n",
+      "type": "registry:file",
+      "target": "~/.claude/skills/shimana-design-review/SKILL.md"
+    }
+  ],
+  "type": "registry:file"
+}

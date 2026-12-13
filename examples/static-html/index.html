@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>今週の予定</title>
+    <link rel="stylesheet" href="src/shimana-ui/css/tokens.css" />
+    <link rel="stylesheet" href="src/shimana-ui/css/base.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="header">
+        <h1>今週の予定</h1>
+        <button type="button" class="button button-ghost" aria-pressed="false" id="theme">ダーク表示</button>
+      </div>
+      <ul class="list">
+        <li><span class="day">12月15日(月)</span>燃えないごみの日</li>
+        <li><span class="day">12月17日(水)</span>歯科の予約 15:30</li>
+        <li><span class="day">12月19日(金)</span>図書の返却期限</li>
+      </ul>
+      <button type="button" class="button">予定を追加する</button>
+    </main>
+    <script>
+      const toggle = document.getElementById("theme");
+      toggle.addEventListener("click", () => {
+        const dark = toggle.getAttribute("aria-pressed") !== "true";
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        toggle.setAttribute("aria-pressed", String(dark));
+      });
+    </script>
+  </body>
+</html>

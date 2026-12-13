@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/OWNER/shimana-ui",
+  "version": "v0.1.0",
+  "commit": "導入した版の40桁のコミットSHA",
+  "updatedAt": "2026-12-13",
+  "method": "shadcn",
+  "items": ["theme", "button", "field", "switch", "guidelines", "agent-skills"],
+  "localChanges": [
+    {
+      "path": "src/shimana-ui/ui/button/button.css.ts",
+      "reason": "変更した理由",
+      "upstream": "未報告"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+/* React部品のクラスは配布しないため、利用側でCSS変数から組み立てる。 */
+.page {
+  max-width: var(--shimana-size-reading);
+  margin: 0 auto;
+  padding: var(--shimana-layout-gutter);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shimana-space-4);
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--shimana-fontSize-2xl);
+  line-height: var(--shimana-lineHeight-heading);
+}
+
+.list {
+  margin: var(--shimana-space-6) 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--shimana-border-width) solid var(--shimana-color-border);
+}
+
+.list li {
+  display: flex;
+  gap: var(--shimana-space-4);
+  padding: var(--shimana-space-3) 0;
+  border-bottom: var(--shimana-border-width) solid var(--shimana-color-border);
+}
+
+.day {
+  min-width: 8rem;
+  color: var(--shimana-color-foregroundMuted);
+  font-variant-numeric: tabular-nums;
+}
+
+.button {
+  min-height: var(--shimana-size-controlMd);
+  padding: 0 var(--shimana-space-4);
+  border: 0;
+  border-radius: var(--shimana-radius-md);
+  background: var(--shimana-color-primary);
+  color: var(--shimana-color-primaryForeground);
+  font-size: var(--shimana-fontSize-sm);
+  font-weight: var(--shimana-fontWeight-semibold);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--shimana-color-primaryHover);
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--shimana-color-foreground);
+}
+
+.button-ghost:hover,
+.button-ghost[aria-pressed="true"] {
+  background: var(--shimana-color-secondary);
+  color: var(--shimana-color-secondaryForeground);
+}

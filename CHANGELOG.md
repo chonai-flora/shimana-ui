@@ -1,0 +1,18 @@
+# 変更履歴
+
+導入先の更新時に読む記録です。版の上げ方は`docs/distribution/README.md`の「リリースする」にあります。
+
+## 未リリース
+
+### 追加
+
+- 外部プロジェクトへの配布。shadcnのRegistry(`registry.json`、`public/r/`)、React以外向けの生成済みCSS(`public/css/`)、導入と更新を進める`design-system-setup` Skill
+- 導入先で使う`shimana-design`と`shimana-design-review` Skill
+
+### 破壊的変更
+
+- Skillの名前を`design`から`shimana-design`、`design-review`から`shimana-design-review`に変えた。汎用の`design`という名前のSkillと衝突するため
+
+## 0.1.0
+
+- Quiet Functionalのテーマ(light、dark、festival)、Button、TextField、TextareaField、SelectField、Switch

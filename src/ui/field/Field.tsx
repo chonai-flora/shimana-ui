@@ -20,6 +20,8 @@ type ControlProps = {
   "aria-invalid"?: true;
 };
 
+const withClass = (base: string, className?: string) => (className ? `${base} ${className}` : base);
+
 // ラベル、補足、エラーと入力欄の関連付けを3種類の入力で揃えるための共通部分。
 const FieldShell = ({
   label,
@@ -56,10 +58,11 @@ export const TextField = ({
   error,
   optional,
   id,
+  className,
   ...props
 }: CommonProps & InputHTMLAttributes<HTMLInputElement>) => (
   <FieldShell label={label} help={help} error={error} optional={optional} id={id}>
-    {(control) => <input className={styles.input} {...control} {...props} />}
+    {(control) => <input {...control} {...props} className={withClass(styles.input, className)} />}
   </FieldShell>
 );
 
@@ -69,10 +72,11 @@ export const TextareaField = ({
   error,
   optional,
   id,
+  className,
   ...props
 }: CommonProps & TextareaHTMLAttributes<HTMLTextAreaElement>) => (
   <FieldShell label={label} help={help} error={error} optional={optional} id={id}>
-    {(control) => <textarea className={styles.textarea} {...control} {...props} />}
+    {(control) => <textarea {...control} {...props} className={withClass(styles.textarea, className)} />}
   </FieldShell>
 );
 
@@ -83,13 +87,14 @@ export const SelectField = ({
   error,
   optional,
   id,
+  className,
   children,
   ...props
 }: CommonProps & SelectHTMLAttributes<HTMLSelectElement>) => (
   <FieldShell label={label} help={help} error={error} optional={optional} id={id}>
     {(control) => (
       <span className={styles.selectControl}>
-        <select className={styles.select} {...control} {...props}>
+        <select {...control} {...props} className={withClass(styles.select, className)}>
           {children}
         </select>
       </span>

@@ -9,6 +9,10 @@
 - 外部プロジェクトへの配布。shadcnのRegistry(`registry.json`、`public/r/`)、React以外向けの生成済みCSS(`public/css/`)、導入と更新を進める`design-system-setup` Skill
 - 導入先で使う`shimana-design`と`shimana-design-review` Skill
 
+### 修正
+
+- `TextField`、`TextareaField`、`SelectField`に`className`を渡すと部品のクラスが置き換わり、スタイルが外れていた。部品のクラスに連結するようにした
+
 ### 変更
 
 - パッケージ管理とスクリプトの実行をnpmからbunへ移した。導入手順のコマンドも`bunx`にした

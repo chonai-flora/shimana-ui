@@ -15,7 +15,7 @@
 
 - axe-coreのWCAG A、AAタグを、ライト、ダーク、モバイル幅の3条件で実行
 - PlaywrightによるTab、Enter、スキップリンク、横スクロール、戻る操作、検索、reduced motion
-- `tooling/check-contrast.mjs`による全テーマ3種(ライト、ダーク、音楽祭)、18組の色のコントラストとsRGB範囲の計算
+- `src/theme/check-contrast.mjs`による全テーマ3種(ライト、ダーク、音楽祭)、18組の色のコントラストとsRGB範囲の計算
 
 ## 結果
 

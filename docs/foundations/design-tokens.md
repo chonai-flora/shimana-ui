@@ -42,7 +42,48 @@
 
 ## テーマ
 
-light、dark、festivalが同じ色の契約を実装する。ライトとダークは表示モード、festivalはプロダクトテーマであり、別の軸として扱う。新しいテーマは契約の全項目を実装し、`bun run check:contrast`と全画面の目視確認を行う。
+light、dark、festivalが同じ色の契約を実装する。ライトとダークは表示モード、festivalはプロダクトテーマであり、別の軸として扱う。新しいテーマは契約の全項目を実装し、コントラスト検査と全画面の目視確認を行う。
+
+## プロダクトテーマを作る
+
+導入先のプロダクトだけの色は、正本のファイルを変えずに導入先で定義する。
+
+1. 導入先の`src/theme/`などにテーマのモジュールを作る。型`Mode`で契約の全項目を満たす。色相と彩度だけを変えるなら`lightMode`、`darkMode`に`Brand`を渡す。全項目を手で書く場合は`festival`を参考にする。
+
+   ```ts
+   import { darkMode, lightMode, type Brand } from "../shimana-ui/theme/palettes";
+
+   const brand: Brand = { neutralHue: 230, hue: 235, chroma: 0.07, darkChroma: 0.06 };
+   export const shiome = lightMode(brand);
+   export const shiomeNight = darkMode(brand);
+   ```
+
+2. `.css.ts`で`data-theme`の値に当てる。
+
+   ```ts
+   import { assignVars, globalStyle } from "@vanilla-extract/css";
+   import { vars } from "../shimana-ui/theme/contract.css";
+   import { shiome, shiomeNight } from "./shiome";
+
+   globalStyle('[data-theme="shiome"]', {
+     vars: { ...assignVars(vars.color, shiome.color), ...assignVars(vars.shadow, shiome.shadow) },
+     colorScheme: "light",
+   });
+   globalStyle('[data-theme="shiome-night"]', {
+     vars: { ...assignVars(vars.color, shiomeNight.color), ...assignVars(vars.shadow, shiomeNight.shadow) },
+     colorScheme: "dark",
+   });
+   ```
+
+3. コントラストとsRGB範囲を検査する。モジュールを渡すと、`color`を持つ書き出しをすべて検査する。書き出し名を続けると、そのテーマだけを検査する。
+
+   ```bash
+   bun src/shimana-ui/theme/check-contrast.mjs src/theme/shiome.ts
+   ```
+
+   引数がなければ同じフォルダの`palettes.ts`(light、dark、festival)を検査する。正本では`bun run check:contrast`がこれにあたる。検査の組は`src/theme/contrast.ts`の`contrastChecks`にある。
+
+色は`oklch(L% C H)`の形で書く。透明度付きの`overlay`は検査しない。
 
 ## 利用例
 

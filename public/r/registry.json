@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:lib",
       "title": "テーマ契約とテーマ",
-      "description": "CSS変数の契約、色の正本、light/dark/festivalの適用、グローバルCSS。vanilla-extractのVite pluginが必要。",
+      "description": "CSS変数の契約、色の正本、light/dark/festivalの適用、グローバルCSS、コントラスト検査。vanilla-extractのVite pluginが必要。",
       "dependencies": [
         "@vanilla-extract/css@1.21.3",
         "@fontsource-variable/noto-sans-jp@5.3.2"
@@ -35,6 +35,16 @@
           "path": "src/theme/global.css.ts",
           "type": "registry:lib",
           "target": "~/src/shimana-ui/theme/global.css.ts"
+        },
+        {
+          "path": "src/theme/contrast.ts",
+          "type": "registry:lib",
+          "target": "~/src/shimana-ui/theme/contrast.ts"
+        },
+        {
+          "path": "src/theme/check-contrast.mjs",
+          "type": "registry:lib",
+          "target": "~/src/shimana-ui/theme/check-contrast.mjs"
         }
       ]
     },

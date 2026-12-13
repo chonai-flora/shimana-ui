@@ -1,4 +1,4 @@
-type ColorRoles = {
+export type ColorRoles = {
   background: string;
   foreground: string;
   surface: string;
@@ -28,14 +28,14 @@ type ColorRoles = {
   overlay: string;
 };
 
-type Mode = { color: ColorRoles; shadow: { floating: string; overlay: string } };
+export type Mode = { color: ColorRoles; shadow: { floating: string; overlay: string } };
 
 // shadcn addはファイル先頭のコメントを削除するため、ここに置く。
-// vanilla-extractに依存させず、tooling/check-contrast.mjsからBunで直接読めるようにしている。
+// vanilla-extractに依存させず、check-contrast.mjsからBunで直接読めるようにしている。
 const ok = (lightness: number, chroma: number, hue: number) => `oklch(${lightness}% ${chroma} ${hue})`;
 
 // 寒色の無彩色を基調にし、ブランド色相へわずかに寄せて画面全体の調和を取る。
-type Brand = {
+export type Brand = {
   neutralHue: number;
   hue: number;
   chroma: number;
@@ -71,7 +71,7 @@ const status = {
   },
 };
 
-const lightMode = ({ neutralHue: n, hue, chroma }: Brand): Mode => ({
+export const lightMode = ({ neutralHue: n, hue, chroma }: Brand): Mode => ({
   color: {
     background: ok(97.6, 0.004, n),
     foreground: ok(24, 0.014, n),
@@ -97,7 +97,7 @@ const lightMode = ({ neutralHue: n, hue, chroma }: Brand): Mode => ({
   },
 });
 
-const darkMode = ({ neutralHue: n, hue, darkChroma }: Brand): Mode => ({
+export const darkMode = ({ neutralHue: n, hue, darkChroma }: Brand): Mode => ({
   color: {
     background: ok(19, 0.009, n),
     foreground: ok(94, 0.006, n),

@@ -8,7 +8,7 @@ shimana-uiを別のプロダクトへ導入し、版を記録して更新する�
 
 | 資産 | Registryの項目 | 導入先 |
 | --- | --- | --- |
-| テーマ契約、色、テーマ、グローバルCSS(vanilla-extract) | `theme` | `src/shimana-ui/theme/` |
+| テーマ契約、色、テーマ、グローバルCSS(vanilla-extract)、コントラスト検査 | `theme` | `src/shimana-ui/theme/` |
 | Button、Field、Switch | `button`、`field`、`switch` | `src/shimana-ui/ui/` |
 | 生成済みCSS(React以外向け) | `css` | `src/shimana-ui/css/` |
 | DESIGN.mdと設計資料 | `guidelines` | `docs/shimana-ui/` |
@@ -68,6 +68,8 @@ ln -s ~/src/shimana-ui/skills/design-system-setup ~/.agents/skills/design-system
 
 5. ダークは`<html data-theme="dark">`で切り替えます。属性がなければライトです。
 6. `skills/design-system-setup/templates/`から`DESIGN.md`、`AGENTS.md`への追記、`shimana-ui.lock.json`を作ります。
+
+プロダクトだけの色が必要な場合は、`docs/foundations/design-tokens.md`の「プロダクトテーマを作る」に従い、導入先でテーマを定義して`bun src/shimana-ui/theme/check-contrast.mjs`で検査します。
 
 既存プロジェクトで`global.css`が既存のグローバルCSSと衝突する場合は、`global.css`を読み込まずに始めます。部品はCSS変数があれば表示できます。
 

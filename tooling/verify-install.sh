@@ -30,6 +30,7 @@ for path in src/shimana-ui/theme/contract.css.ts docs/shimana-ui/DESIGN.md docs/
   test -f "$path" || { echo "見つからない: $path"; exit 1; }
 done
 grep -q '"@vanilla-extract/vite-plugin"' package.json
+bun src/shimana-ui/theme/check-contrast.mjs >/dev/null
 grep -Eq 'data-theme="?dark' dist/assets/*.css
 
 echo "== HTML ($WORK/static)"

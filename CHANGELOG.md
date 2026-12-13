@@ -8,6 +8,8 @@
 
 - 外部プロジェクトへの配布。shadcnのRegistry(`registry.json`、`public/r/`)、React以外向けの生成済みCSS(`public/css/`)、導入と更新を進める`design-system-setup` Skill
 - 導入先で使う`shimana-design`と`shimana-design-review` Skill
+- コントラスト検査を`theme`に含めて配布する。`bun src/shimana-ui/theme/check-contrast.mjs テーマのモジュール`で導入先のプロダクトテーマを検査できる。検査の組は`contrast.ts`の`contrastChecks`
+- `palettes.ts`から`ColorRoles`、`Mode`、`Brand`、`lightMode`、`darkMode`を書き出した。プロダクトテーマの作り方は`docs/foundations/design-tokens.md`
 
 ### 修正
 

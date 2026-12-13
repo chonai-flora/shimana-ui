@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "check:contrast": "bun tooling/check-contrast.mjs",
+    "check:contrast": "bun src/theme/check-contrast.mjs",
     "preview": "vite preview",
     "test:e2e": "playwright test",
     "test:a11y": "playwright test tests/accessibility.spec.ts",

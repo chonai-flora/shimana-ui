@@ -47,7 +47,7 @@ ln -s ~/src/shimana-ui/skills/design-system-setup ~/.agents/skills/design-system
 2. 必要な項目を入れます。依存パッケージも追加されます。
 
    ```bash
-   npx shadcn@4.24.1 add @shimana/button @shimana/field @shimana/guidelines @shimana/agent-skills --yes
+   bunx shadcn@4.24.1 add @shimana/button @shimana/field @shimana/guidelines @shimana/agent-skills --yes
    ```
 
 3. `vite.config.ts`にvanilla-extractを足します。Registryは設定ファイルを変更できないため、ここは手で編集します。
@@ -80,7 +80,7 @@ CSS変数`--shimana-*`と`data-theme`だけを使います。部品のクラス�
 TypeScriptのプロジェクト(`package.json`と`tsconfig.json`がある)では、shadcnで入れられます。
 
 ```bash
-npx shadcn@4.24.1 add @shimana/css @shimana/guidelines @shimana/agent-skills --yes
+bunx shadcn@4.24.1 add @shimana/css @shimana/guidelines @shimana/agent-skills --yes
 ```
 
 shadcnは`tsconfig.json`がないと動きません。それ以外のプロジェクトでは、Registryの JSON に含まれる内容を書き出します。`~/`はプロジェクト直下です。
@@ -130,7 +130,7 @@ SNAP=$(mktemp -d)
 git -C ~/src/shimana-ui archive COMMIT public/r | tar -x -C "$SNAP"
 ```
 
-`components.json`の`@shimana`を`"$SNAP/public/r/{name}.json"`の絶対パスにし、`npx shadcn@4.24.1 add "$SNAP/public/r/button.json"`のようにファイルを指定します。依存先は名前空間から解決されます。`add @shimana/button`の形はローカルのパスでは動きません。導入後は`components.json`をGitHubのURLに戻します。
+`components.json`の`@shimana`を`"$SNAP/public/r/{name}.json"`の絶対パスにし、`bunx shadcn@4.24.1 add "$SNAP/public/r/button.json"`のようにファイルを指定します。依存先は名前空間から解決されます。`add @shimana/button`の形はローカルのパスでは動きません。導入後は`components.json`をGitHubのURLに戻します。
 
 ## 版を記録する
 
@@ -153,7 +153,7 @@ git -C ~/src/shimana-ui archive COMMIT public/r | tar -x -C "$SNAP"
 
 `method`は`shadcn`か`copy`です。`localChanges`には、導入したファイルを手元で変えた時に`path`、`reason`、`upstream`(`未報告`、IssueのURL、`不要`のいずれか)を書きます。更新時に上書きされた変更を見つけるためと、正本への還元を漏らさないためです。
 
-依存パッケージは`^`付きで`package.json`に入ります。版を固定したい場合は導入後に`^`を外します。
+依存パッケージは`bunx`で実行すると、Registryで指定した版のまま`package.json`に入ります。
 
 ## 更新する
 
@@ -164,7 +164,7 @@ git -C ~/src/shimana-ui archive COMMIT public/r | tar -x -C "$SNAP"
 3. lockの`items`を上書きで入れ直す。
 
    ```bash
-   npx shadcn@4.24.1 add @shimana/theme @shimana/button --overwrite --yes
+   bunx shadcn@4.24.1 add @shimana/theme @shimana/button --overwrite --yes
    ```
 
 4. `git diff`を読み、`localChanges`の変更が消えていたら戻す。正本に取り込まれた変更はlockから消す。
@@ -174,9 +174,9 @@ git -C ~/src/shimana-ui archive COMMIT public/r | tar -x -C "$SNAP"
 
 ## リリースする(正本側)
 
-1. 変更し、`npm run build:dist`で`public/`の配布物を作り直す。
-2. `npm run build`、`npm run check`、`npm run test:e2e`を通す。`check:dist`は配布物が古いと失敗します。
-3. `npm run verify:install`で、独立したサンプルへの導入を確かめる。
+1. 変更し、`bun run build:dist`で`public/`の配布物を作り直す。
+2. `bun run build`、`bun run check`、`bun run test:e2e`を通す。`check:dist`は配布物が古いと失敗します。
+3. `bun run verify:install`で、独立したサンプルへの導入を確かめる。
 4. `CHANGELOG.md`に変更を書き、`package.json`の`version`を上げる。
 5. コミットし、`v0.2.0`の形でタグを付けてpushする。
 
@@ -187,7 +187,7 @@ git -C ~/src/shimana-ui archive COMMIT public/r | tar -x -C "$SNAP"
 
 ## 検証
 
-`npm run verify:install`は、`examples/`の2つのサンプルを一時ディレクトリへコピーし、`public/`をHTTPで配信して、GitHubから取得する場合と同じ形で導入します。
+`bun run verify:install`は、`examples/`の2つのサンプルを一時ディレクトリへコピーし、`public/`をHTTPで配信して、GitHubから取得する場合と同じ形で導入します。
 
 - `examples/react-vite`: shadcnで部品、資料、Skillを入れ、型検査とビルドを行い、生成されたCSSにテーマが含まれることを確かめる
 - `examples/static-html`: Python の手順でCSS、資料、Skillを書き出し、HTMLから読み込めることを確かめる

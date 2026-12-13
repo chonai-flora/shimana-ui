@@ -17,7 +17,7 @@ const staleItems = registry.items.flatMap(({ name, files }) => {
 });
 
 const outDir = mkdtempSync(join(tmpdir(), "shimana-css-"));
-execFileSync("npx", ["vite", "build", "-c", "vite.css.config.ts", "--outDir", outDir, "--logLevel", "error"], { cwd: root });
+execFileSync("bunx", ["vite", "build", "-c", "vite.css.config.ts", "--outDir", outDir, "--logLevel", "error"], { cwd: root });
 const staleCss = ["tokens.css", "base.css"].flatMap((name) =>
   readFileSync(join(outDir, name), "utf8") === read(`public/css/${name}`) ? [] : [`public/css/${name}`],
 );
@@ -25,7 +25,7 @@ rmSync(outDir, { recursive: true });
 
 const stale = [...staleItems, ...staleCss];
 if (stale.length > 0) {
-  console.error(`配布物が古い。npm run build:distで作り直す:\n${stale.map((line) => `  ${line}`).join("\n")}`);
+  console.error(`配布物が古い。bun run build:distで作り直す:\n${stale.map((line) => `  ${line}`).join("\n")}`);
   process.exit(1);
 }
 console.log("配布物はソースと一致");

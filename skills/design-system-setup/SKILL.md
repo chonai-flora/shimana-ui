@@ -28,7 +28,7 @@ description: shimana-uiのデザインシステムを新規・既存のプロジ
    - TypeScriptだがReactではない: shadcnで`@shimana/css`、`@shimana/guidelines`、`@shimana/agent-skills`を入れる。
    - それ以外: registry JSONの`files[].content`を`files[].target`へ書き出す(`~/`はプロジェクト直下)。
 3. shadcnを使う場合、`components.json`がなければ`templates/components.json`から作る。あれば`registries`に`@shimana`を足すだけにし、ほかの設定は変えない。URLの`COMMIT`は40桁のSHAにする。
-4. `npx shadcn@4.24.1 add @shimana/<item> ... --yes`を実行する。既存のファイルと衝突したら上書きせず、差分を利用者に見せる。
+4. `bunx shadcn@4.24.1 add @shimana/<item> ... --yes`を実行する。既存のファイルと衝突したら上書きせず、差分を利用者に見せる。
 5. Reactの場合: Viteなら`vite.config`へ`vanillaExtractPlugin()`を足す。エントリで`@fontsource-variable/noto-sans-jp/wght.css`、`./shimana-ui/theme/themes.css`、`./shimana-ui/theme/global.css`の順にimportする。Vite以外はvanilla-extractの公式の統合を使う。
 6. 既存プロジェクトのグローバルCSSと衝突する場合は、`global.css`(CSSでは`base.css`)を入れず、トークンだけで始める選択肢を示す。
 7. ルートに`DESIGN.md`がなければ`templates/DESIGN.md`から作る。あれば先頭に基盤への参照を足す。

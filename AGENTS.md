@@ -37,18 +37,18 @@ Quiet Functional(寒色のニュートラルとスレートブルーの主要操
 ## 確認
 
 ```bash
-npm run build
-npm run check        # トークン逸脱、コントラスト、配布物の古さ
-npm run test:e2e     # axe(ライト、ダーク、モバイル)、操作、リフロー
+bun run build
+bun run check        # トークン逸脱、コントラスト、配布物の古さ
+bun run test:e2e     # axe(ライト、ダーク、モバイル)、操作、リフロー
 ```
 
 デスクトップと320px幅を含むモバイルで実画面を確認する。自動検証後に`docs/reviews/design-review.md`の観点でも確認する。
 
 ## 配布
 
-- `src/theme`、`src/ui`、配布する資料、`skills/`を変えたら`npm run build:dist`で`public/`を作り直す。
+- `src/theme`、`src/ui`、配布する資料、`skills/`を変えたら`bun run build:dist`で`public/`を作り直す。
 - 導入先の利用者に影響する変更は`CHANGELOG.md`へ書く。CSS変数名、`data-theme`の値、部品のprops、導入先のパスの変更は破壊的変更として移行手順を書く。
-- 配布の仕組みを変えたら`npm run verify:install`で確かめる。
+- 配布の仕組みを変えたら`bun run verify:install`で確かめる。
 - ソースのファイル先頭にコメントを置かない。shadcnが導入時に削除する。
 
 ## 例外

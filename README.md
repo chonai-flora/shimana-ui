@@ -14,25 +14,25 @@
 ## 起動
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 ```bash
-npm run build
-npm run check
-npm run test:e2e
+bun run build
+bun run check
+bun run test:e2e
 ```
 
-Playwrightの初回実行前には、環境に応じて`npx playwright install --with-deps chromium`が必要です。
+Playwrightの初回実行前には、環境に応じて`bunx playwright install --with-deps chromium`が必要です。
 
 ## ほかのプロジェクトで使う
 
 手順は[docs/distribution/README.md](docs/distribution/README.md)にあります。正本をクローンして`design-system-setup` Skillをホームに置き、導入先で「shimana-uiを導入して」と頼みます。
 
 ```bash
-npm run build:dist      # public/の配布物を作り直す
-npm run verify:install  # 独立したサンプルへ導入し、ビルドと表示を確かめる
+bun run build:dist      # public/の配布物を作り直す
+bun run verify:install  # 独立したサンプルへ導入し、ビルドと表示を確かめる
 ```
 
 ## 入口
@@ -64,7 +64,7 @@ npm run verify:install  # 独立したサンプルへ導入し、ビルドと表
 - ダーク表示: `docs/screenshots/dark/`
 - 修正前(Warm Functional): `docs/screenshots/before/`
 
-`npm run screenshots`で再生成します。プレビューでは`?theme=dark#settings`のようにURLで表示を指定できます。
+`bun run screenshots`で再生成します。プレビューでは`?theme=dark#settings`のようにURLで表示を指定できます。
 
 ## 現在の範囲
 

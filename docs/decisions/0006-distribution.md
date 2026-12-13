@@ -11,7 +11,7 @@
 - `shadcn build`は`registry.json`から`public/r/*.json`を作る。Tailwindは不要。
 - 導入先の`components.json`は`tailwind.config`と`tailwind.css`が空でも`add`できる。`components.json`がないと作成を求められる。
 - `registry:file`の`target`に`~/`を付けると、プロジェクト直下からのパスになる。`.agents/`や`.claude/`、Markdown、CSSも置ける。
-- 依存パッケージは`^`付きで`package.json`へ追加される。
+- 依存パッケージは、npmでは`^`付き、bunでは指定した版のまま`package.json`へ追加される。
 - ファイル先頭のコメントは削除される。理由のコメントは宣言の直前に置く。
 - `tsconfig.json`がないプロジェクトでは`add`が失敗する。
 - 名前空間のURLにローカルのパスを使うと、依存先は解決されるが、`add @shimana/x`の形は動かない。

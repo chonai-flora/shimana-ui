@@ -2,7 +2,7 @@
 
 ## 正本と公開契約
 
-- 色の正本: `src/theme/palettes.ts`(OKLCH。vanilla-extractに依存せず、Nodeから検証できる)
+- 色の正本: `src/theme/palettes.ts`(OKLCH。vanilla-extractに依存せず、Bunから検証できる)
 - 色以外の値とテーマの適用: `src/theme/themes.css.ts`
 - 型付き公開契約: `src/theme/contract.css.ts`
 - 生成CSS: Viteビルドの`dist/assets/shimana-ui.css`
@@ -42,7 +42,7 @@
 
 ## テーマ
 
-light、dark、festivalが同じ色の契約を実装する。ライトとダークは表示モード、festivalはプロダクトテーマであり、別の軸として扱う。新しいテーマは契約の全項目を実装し、`npm run check:contrast`と全画面の目視確認を行う。
+light、dark、festivalが同じ色の契約を実装する。ライトとダークは表示モード、festivalはプロダクトテーマであり、別の軸として扱う。新しいテーマは契約の全項目を実装し、`bun run check:contrast`と全画面の目視確認を行う。
 
 ## 利用例
 
@@ -58,7 +58,7 @@ export const panel = style({
 });
 ```
 
-色コード、任意の文字サイズ、任意の角丸、インライン`style`をコンポーネント内へ直接書かない。`npm run check:tokens`が検出する。レイアウト上の割合、grid、position、内容固有の寸法は通常のCSSを使える。
+色コード、任意の文字サイズ、任意の角丸、インライン`style`をコンポーネント内へ直接書かない。`bun run check:tokens`が検出する。レイアウト上の割合、grid、position、内容固有の寸法は通常のCSSを使える。
 
 ## shadcn/uiとの関係
 

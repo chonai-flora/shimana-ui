@@ -11,7 +11,7 @@ src/screens   代表画面
 docs          設計、調査、レビュー、画像、導入手順(docs/distribution)
 skills        設計、レビュー、導入のSkill
 registry.json shadcnのRegistryの定義
-public        配布物(r: Registry JSON、css: 生成済みCSS)。npm run build:distで生成する
+public        配布物(r: Registry JSON、css: 生成済みCSS)。bun run build:distで生成する
 examples      独立したサンプル(導入前の状態)
 tests         Playwrightとaxe-core
 tooling       小さな静的検証と導入検証
@@ -33,7 +33,7 @@ Tailwind CSSは使いません。
 
 ## ビルドと配布
 
-`npm run build`はプレビューアプリを作ります。配布物は`npm run build:dist`で`public/`に作り、コミットします。
+`bun run build`はプレビューアプリを作ります。配布物は`bun run build:dist`で`public/`に作り、コミットします。
 
 - `public/r/`: shadcnのRegistry。テーマと部品は`.tsx`と`.css.ts`のソースのまま配り、導入先でvanilla-extractがビルドする
 - `public/css/`: `vite.css.config.ts`でテーマとグローバルCSSだけを書き出したCSS。React以外から使う

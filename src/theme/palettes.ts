@@ -31,7 +31,7 @@ type ColorRoles = {
 type Mode = { color: ColorRoles; shadow: { floating: string; overlay: string } };
 
 // shadcn addはファイル先頭のコメントを削除するため、ここに置く。
-// vanilla-extractに依存させず、tooling/check-contrast.mjsからNodeで直接読めるようにしている。
+// vanilla-extractに依存させず、tooling/check-contrast.mjsからBunで直接読めるようにしている。
 const ok = (lightness: number, chroma: number, hue: number) => `oklch(${lightness}% ${chroma} ${hue})`;
 
 // 寒色の無彩色を基調にし、ブランド色相へわずかに寄せて画面全体の調和を取る。

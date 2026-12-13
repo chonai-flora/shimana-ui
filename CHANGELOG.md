@@ -9,6 +9,10 @@
 - 外部プロジェクトへの配布。shadcnのRegistry(`registry.json`、`public/r/`)、React以外向けの生成済みCSS(`public/css/`)、導入と更新を進める`design-system-setup` Skill
 - 導入先で使う`shimana-design`と`shimana-design-review` Skill
 
+### 変更
+
+- パッケージ管理とスクリプトの実行をnpmからbunへ移した。導入手順のコマンドも`bunx`にした
+
 ### 破壊的変更
 
 - Skillの名前を`design`から`shimana-design`、`design-review`から`shimana-design-review`に変えた。汎用の`design`という名前のSkillと衝突するため

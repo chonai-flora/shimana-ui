@@ -21,10 +21,10 @@ rm -rf "$WORK/react"
 cp -r "$ROOT/examples/react-vite" "$WORK/react"
 cd "$WORK/react"
 sed -i "s#https://raw.githubusercontent.com/OWNER/shimana-ui/COMMIT/public/r/{name}.json#$BASE/{name}.json#" components.json
-npm install --no-audit --no-fund --loglevel=error
-npx -y "$SHADCN" add @shimana/button @shimana/field @shimana/switch @shimana/guidelines @shimana/agent-skills --yes
-npm run build
-npx vite build --base /react/dist/ --logLevel error
+bun install
+bunx "$SHADCN" add @shimana/button @shimana/field @shimana/switch @shimana/guidelines @shimana/agent-skills --yes
+bun run build
+bunx vite build --base /react/dist/ --logLevel error
 for path in src/shimana-ui/theme/contract.css.ts docs/shimana-ui/DESIGN.md docs/shimana-ui/docs/components/field.md \
   .agents/skills/shimana-design/SKILL.md .claude/skills/shimana-design-review/SKILL.md; do
   test -f "$path" || { echo "見つからない: $path"; exit 1; }
@@ -53,6 +53,6 @@ done
 
 echo "== 表示"
 cd "$ROOT"
-VERIFY_URL="http://127.0.0.1:$PORT" VERIFY_DIR="$WORK" node tooling/verify-install-screens.mjs
+VERIFY_URL="http://127.0.0.1:$PORT" VERIFY_DIR="$WORK" bun tooling/verify-install-screens.mjs
 
 echo "導入を確認した: $WORK"

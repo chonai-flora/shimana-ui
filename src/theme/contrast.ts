@@ -20,6 +20,7 @@ export const contrastChecks = [
   { label: "強調", foreground: "accentForeground", background: "accent", minimum: 4.5 },
   { label: "破壊的操作", foreground: "destructiveForeground", background: "destructive", minimum: 4.5 },
   { label: "エラー文", foreground: "destructive", background: "background", minimum: 4.5 },
+  { label: "エラー面", foreground: "destructive", background: "destructiveSurface", minimum: 4.5 },
   { label: "成功文", foreground: "success", background: "background", minimum: 4.5 },
   { label: "成功面", foreground: "success", background: "successSurface", minimum: 4.5 },
   { label: "注意面", foreground: "warning", background: "warningSurface", minimum: 4.5 },

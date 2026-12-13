@@ -18,6 +18,7 @@ export type ColorRoles = {
   destructive: string;
   destructiveHover: string;
   destructiveForeground: string;
+  destructiveSurface: string;
   success: string;
   successSurface: string;
   warning: string;
@@ -49,6 +50,7 @@ const status = {
     destructive: ok(50, 0.15, 25),
     destructiveHover: ok(44, 0.14, 25),
     destructiveForeground: ok(99, 0, 0),
+    destructiveSurface: ok(95.5, 0.022, 25),
     success: ok(46, 0.09, 152),
     successSurface: ok(95.5, 0.025, 152),
     warning: ok(50, 0.1, 70),
@@ -62,6 +64,7 @@ const status = {
     destructive: ok(74, 0.12, 22),
     destructiveHover: ok(80, 0.1, 22),
     destructiveForeground: ok(22, 0.04, 22),
+    destructiveSurface: ok(29, 0.04, 22),
     success: ok(80, 0.1, 155),
     successSurface: ok(29, 0.035, 155),
     warning: ok(84, 0.1, 82),
@@ -151,6 +154,7 @@ export const festival: Mode = {
     destructive: ok(74, 0.12, 22),
     destructiveHover: ok(80, 0.1, 22),
     destructiveForeground: ok(22, 0.04, 22),
+    destructiveSurface: ok(31, 0.04, 22),
     success: ok(80, 0.09, 165),
     successSurface: ok(31, 0.035, 165),
     warning: ok(85, 0.12, 85),

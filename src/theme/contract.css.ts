@@ -22,6 +22,7 @@ export const vars = createGlobalThemeContract(
       destructive: null,
       destructiveHover: null,
       destructiveForeground: null,
+      destructiveSurface: null,
       success: null,
       successSurface: null,
       warning: null,

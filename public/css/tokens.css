@@ -74,6 +74,7 @@
   --shimana-color-destructive: oklch(50% 0.15 25);
   --shimana-color-destructiveHover: oklch(44% 0.14 25);
   --shimana-color-destructiveForeground: oklch(99% 0 0);
+  --shimana-color-destructiveSurface: oklch(95.5% 0.022 25);
   --shimana-color-success: oklch(46% 0.09 152);
   --shimana-color-successSurface: oklch(95.5% 0.025 152);
   --shimana-color-warning: oklch(50% 0.1 70);
@@ -105,6 +106,7 @@
   --shimana-color-destructive: oklch(50% 0.15 25);
   --shimana-color-destructiveHover: oklch(44% 0.14 25);
   --shimana-color-destructiveForeground: oklch(99% 0 0);
+  --shimana-color-destructiveSurface: oklch(95.5% 0.022 25);
   --shimana-color-success: oklch(46% 0.09 152);
   --shimana-color-successSurface: oklch(95.5% 0.025 152);
   --shimana-color-warning: oklch(50% 0.1 70);
@@ -137,6 +139,7 @@
   --shimana-color-destructive: oklch(74% 0.12 22);
   --shimana-color-destructiveHover: oklch(80% 0.1 22);
   --shimana-color-destructiveForeground: oklch(22% 0.04 22);
+  --shimana-color-destructiveSurface: oklch(29% 0.04 22);
   --shimana-color-success: oklch(80% 0.1 155);
   --shimana-color-successSurface: oklch(29% 0.035 155);
   --shimana-color-warning: oklch(84% 0.1 82);
@@ -169,6 +172,7 @@
   --shimana-color-destructive: oklch(74% 0.12 22);
   --shimana-color-destructiveHover: oklch(80% 0.1 22);
   --shimana-color-destructiveForeground: oklch(22% 0.04 22);
+  --shimana-color-destructiveSurface: oklch(31% 0.04 22);
   --shimana-color-success: oklch(80% 0.09 165);
   --shimana-color-successSurface: oklch(31% 0.035 165);
   --shimana-color-warning: oklch(85% 0.12 85);
